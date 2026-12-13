@@ -107,19 +107,3 @@ src/hooks/       useRoomSession, useCanvasInteractions, useShortcuts
 src/components/  landing/ · room/ (Canvas, objects, toolbar, header, cursors…) · ui/
 scripts/smoke.ts socket-level end-to-end check
 ```
-
-## Interview talking points
-
-- **Why operations, not snapshots?** Bandwidth scales with what changed, not board size, and concurrent edits to different fields merge for free. Snapshots are reserved for join/resync, where a wholesale replace is exactly what heals divergence.
-- **Why per-field LWW instead of a CRDT?** The data is a set of independent records with small scalar fields, so LWW converges and is trivial to reason about. The cost is lost text merges and "last mover wins" on geometry, and I'd name that trade-off out loud. Server arrival order is the tiebreaker, which is why a single authoritative server is simple here.
-- **Optimistic UI.** Local state changes first; the network is fire-and-forget for patches, with the server as the authority only when it disagrees (create rejected). Held-object logic prevents the one visible failure mode, the echo fighting your drag.
-- **Render isolation.** Separate stores per update frequency (cursors ≫ objects ≫ room), per-object selectors, one transform for the viewport. That is what keeps cursor traffic off the object components.
-- **Reconnect correctness.** Stable `clientId` per tab, grace period for presence, snapshot-on-join as the single resync path.
-- **Security basics.** Validation on codes, names, coordinates and sizes; text length caps; rate limits; message size cap; no trust in client-supplied authorship (`by` is set by the server).
-
-## Known limits and next steps
-
-- Rooms are **in memory on one instance**: a restart clears boards. To scale out, add the Socket.IO Redis adapter plus a persisted room store (and sticky sessions).
-- No undo/redo. With per-object revs this is a natural next step (local inverse patches).
-- Reconnect resyncs by replacing local state, so an edit made in the same instant the connection drops can be lost. A fix is to queue unacked ops and replay them after the snapshot.
-- No accessibility story for the canvas beyond keyboard shortcuts and labelled controls; objects are not keyboard-focusable yet.
