@@ -24,7 +24,7 @@ Other scripts: `npm run typecheck`, and `npm run smoke` (socket-level test, need
 
 ## Try it with two windows
 
-1. Open `http://localhost:3000`, enter a name (say *Maya*), click **Start a new room**.
+1. Open `http://localhost:3000`, enter a name (say *Jack*), click **Start a new room**.
 2. Click **Copy link**, then open it in a second window. Use a private window, or a different browser, so you get a second identity. (Identity is per tab, so a normal second tab also works.)
 3. Enter another name (*Dev*). The first window toasts "Dev joined" and the avatar stack updates.
 4. In either window: double-click the canvas (or press `N`, click) to drop a sticky note and type. Press `R` and drag to draw a rectangle. Drag, resize from the corners, recolour from the floating bar.
