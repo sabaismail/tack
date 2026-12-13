@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  height: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid #14201b;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px #f2b01e;
+}
+
+/* Sticky note handwriting, shared by the read view and the editor so switching is seamless. */
+.note-text {
+  font-family: "Patrick Hand", "Comic Sans MS", cursive;
+  font-size: 22px;
+  line-height: 1.2;
+  color: #14201b;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+textarea.note-text {
+  display: block;
+}
+
+/* Objects ease into place when a remote peer moves them, but not while you drag. */
+.board-object {
+  transition: transform 90ms linear;
+}
+[data-interacting="true"] .board-object {
+  transition: none;
+}
+
+/* New objects settle in. Only fires on mount, so drags and snapshots stay calm. */
+@keyframes drop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.board-object > rect:first-child {
+  animation: drop-in 0.16s ease-out both;
+}
+
+/* Landing hero: two ghost cursors drift over the sample board. The page's one flourish. */
+@keyframes drift-a {
+  0%,
+  100% {
+    transform: translate(40px, 150px);
+  }
+  35% {
+    transform: translate(250px, 70px);
+  }
+  70% {
+    transform: translate(150px, 230px);
+  }
+}
+@keyframes drift-b {
+  0%,
+  100% {
+    transform: translate(330px, 250px);
+  }
+  40% {
+    transform: translate(130px, 300px);
+  }
+  75% {
+    transform: translate(300px, 120px);
+  }
+}
+.ghost-a {
+  animation: drift-a 11s ease-in-out infinite;
+}
+.ghost-b {
+  animation: drift-b 13s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
